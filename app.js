@@ -1,38 +1,36 @@
-require('dotenv').config(); // load environment variables from .env file
+// APPLICATION SET UP
+require('dotenv').config();                // load environment variables from .env file
 
-const mongoose = require('mongoose'); // import mongoose module
-const express = require('express'); // import express module
-const path = require('path'); // help manage file paths
+const mongoose = require('mongoose');      // import mongoose module
+const express = require('express');        // import express module
+const path = require('path');              // help manage file paths
 
-const app = express(); // create express app instance
+const app = express();                     // create express app instance
+const PORT = process.env.PORT || 3000;     // set port from environment variable or default to 3000
 
-// creates express app
-const PORT = process.env.PORT || 3000; // set port from environment variable or default to 3000
-
-// configure EJS
+// CONFIGURATION & REQUESTS
 app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
+app.set('views', path.join(__dirname, 'views'));  // set the views directory for EJS templates
 
-// register middleware
-// middleware is just a function that runs between the request and response 
-app.use(express.urlencoded({ extended: true })); 
+app.use(express.urlencoded({extended: true})); // middleware to parse URL-encoded bodies (form submissions)
+app.use(express.json()); // middleware to parse JSON bodies (API requests)
 
-// creates a route to receive requests
+// ROUSTES & DATABASE CONNECTION
 app.get('/', (req, res) => {
-    res.render('index'); // display the index.ejs file
+    res.render('index');        // display the index.ejs file
 }); 
 
-app.use((req, res) => res.status(404).send('Page not found!')); // handle 404 errors
+app.use('/categories', require('./routes/categoryRoutes'));        // use category routes for /categories endpoint
+app.use((req, res) => res.status(404).send('Page not found!'));    // handle 404 errors
 
-// start server
-mongoose.connect(process.env.MONGO_URI)
+mongoose.connect(process.env.MONGO_URI)     // start connection to MongoDB using the URI from environment variables
     .then(() => {
         console.log('Connected to MongoDB');
-        app.listen(PORT, () => {
-            console.log(`Server is running on port ${PORT}`);
+        app.listen(PORT, () => { 
+            console.log(`Server is running on port ${PORT}`); 
         });
     })
-    .catch(err => {
-        console.error('Error connecting to MongoDB:', err);
+    .catch(error => {
+        console.error('Error connecting to MongoDB:', error);
     });
 
