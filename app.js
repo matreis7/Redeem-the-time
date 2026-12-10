@@ -21,6 +21,7 @@ app.get('/', (req, res) => {
 }); 
 
 app.use('/categories', require('./routes/categoryRoutes'));        // use category routes for /categories endpoint
+app.use('/tasks', require('./routes/taskRoutes'));        // use category routes for /tasks endpoint
 app.use((req, res) => res.status(404).send('Page not found!'));    // handle 404 errors
 
 mongoose.connect(process.env.MONGO_URI)     // start connection to MongoDB using the URI from environment variables
