@@ -29,7 +29,7 @@ router.get('/:id', async (req, res) => {
     }
 });
 
-// POST create a category
+// POST (create) a category
 router.post('/', async (req, res) => {                          // route to create a new category
     try{
         const category = new Category({                         // create a new category instance
@@ -44,7 +44,7 @@ router.post('/', async (req, res) => {                          // route to crea
     }
 });
 
-// UPDATE a category
+// PUT (update) a category
 router.put('/:id', async (req, res) => {
     try {
         const{id} = req.params;

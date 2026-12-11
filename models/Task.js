@@ -9,7 +9,8 @@ const taskSchema = new mongoose.Schema({
 
     description: {
         type: String,
-        trim: true
+        trim: true,
+        default: ''
     },
 
     completed: {

@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+
 const Task = require('../models/Task');
 
 // GET all tasks
@@ -28,7 +29,7 @@ router.get('/:id', async (req, res) => {
     }
 });
 
-// POST create a task
+// POST (create) a task
 router.post('/', async (req, res) => {                       
     try{
         const task = new Task({                        
@@ -46,7 +47,7 @@ router.post('/', async (req, res) => {
     }
 });
 
-// PUT update a task
+// PUT (update) a task
 router.put('/:id', async (req, res) => {
     try {
         const{id} = req.params;

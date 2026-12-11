@@ -15,7 +15,7 @@ router.get('/', async (req, res) => {
     }
 });
 
-// POST || create a time entry
+// POST (create) a time entry
 router.post('/', async(req, res) => {
     try {
         const{task, durationMinutes, note} = req.body;
@@ -45,11 +45,11 @@ router.post('/', async(req, res) => {
 
         res.status(201).json(savedEntry);
     } catch (error) {
-        res.status(500).json({message: error.message});
+        res.status(400).json({message: error.message});
     }
 });    
 
-// UPDATE a TimeEntry
+// PUT (update) a TimeEntry
 router.put('/:id', async (req, res) => {
     try {
         const{id} = req.params;
