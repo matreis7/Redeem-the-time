@@ -31,7 +31,7 @@ router.get('/:id', async (req, res) => {
 // POST create a task
 router.post('/', async (req, res) => {                       
     try{
-        const task = new Category({                        
+        const task = new Task({                        
             title: req.body.title,
             description: req.body.description,
             completed: req.body.completed,

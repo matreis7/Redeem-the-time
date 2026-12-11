@@ -20,6 +20,11 @@ const taskSchema = new mongoose.Schema({
     category: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Category',
+    },
+
+    dueDate: {
+        type: Date,
+        required: true
     }
 }, {timestamps: true});
 
