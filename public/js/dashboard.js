@@ -1,3 +1,5 @@
+// PRODUCTIVITY CHART AND ANALYTICS
+
 let productivityChart;
 
 function renderProductivityChart(tasks, timeEntries){
@@ -39,7 +41,7 @@ function renderProductivityChart(tasks, timeEntries){
     });
 }
 
-//get data from the backend
+// LOAD AND DISPLAY DASHBOARD DATA
 async function loadDashboard(){
     try {
         const [tasksResponse, timeResponse, goalsResponse] = await Promise.all([
@@ -57,7 +59,7 @@ async function loadDashboard(){
         const goals = await goalsResponse.json();
 
         renderProductivityChart(tasks, timeEntries);
-        
+
         //update summary cards
         document.getElementById('completed-task').textContent 
             = tasks.filter(task => task.completed).length;
@@ -173,6 +175,8 @@ async function loadDashboard(){
     }
 }
 
+// FORM SUBMISSIONS (CREATE OPERATIONS)
+
 //create a new task
 document.getElementById('task-form').addEventListener('submit', async (event) =>{
     event.preventDefault();
@@ -273,7 +277,7 @@ document.getElementById('goal-form').addEventListener('submit', async (event) =>
     }
 });
 
-//load tasks into the time tracking dropdown
+// LOAD TASKS INTO TIME TRACKING DROPDOWN
 async function loadTaskOptions(){
     try {
         const response = await fetch('/tasks');
@@ -301,6 +305,8 @@ async function loadTaskOptions(){
         console.error('Error loading tasks:', error);
     }
 }
+
+// TASK ACTIONS (UPDATE AND DELETE)
 
 //complete task
 async function toggleTaskCompletion(task){
@@ -400,6 +406,8 @@ async function deleteTask(id) {
     }
 }
 
+// TIME ENTRY ACTIONS (UPDATE AND DELETE)
+
 // edit a time entry function
 async function editTimeEntry(entry){
     const duration = prompt('Enter duration in minutes:', entry.durationMinutes);
@@ -459,6 +467,8 @@ async function deleteTimeEntry(id) {
         console.error('Time entry deletion error:', error)
     }
 }
+
+// GOAL ACTIONS (UPDATE AND DELETE)
 
 //edit a goal
 async function editGoal(goal){
@@ -563,7 +573,7 @@ async function deleteGoal(id) {
     }
 }
 
-//load dashboard and Task Options
+// INITIALISE DASHBOARD
 loadTaskOptions();
 loadDashboard();
 
