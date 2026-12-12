@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Redeem The Time</title>
         <link rel="stylesheet" href="/css/style.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script src="/js/dashboard.js" defer></script>
     </head>
     <body>
@@ -21,6 +22,7 @@
                 </nav>
             </aside>
 
+            <!-- DASHBOARD -->
             <main class="main-content">
                 <header>
                     <h1>Dashboard</h1>
@@ -44,14 +46,27 @@
                     </article>
                 </section>
 
+                <!-- TASK SECTION -->
                 <section id="tasks" class="content-section">
                     <h2>My Tasks</h2>
                     <form id="task-form">
-                        <input type="text" id="task-title" placeholder="Task title" required>
+                        <input 
+                            type="text" 
+                            id="task-title" 
+                            placeholder="Task title" 
+                            required
+                            >
 
-                        <textarea id="task-description" placeholder="Description"></textarea>
+                        <textarea 
+                            id="task-description" 
+                            placeholder="Description"
+                        ></textarea>
 
-                        <input type="date" id="task-due date">
+                        <input 
+                            type="date" 
+                            id="task-due-date" 
+                            required
+                        >
                         
                         <button type="submit">Add Task</button>
                     </form>
@@ -59,16 +74,77 @@
                     <div id="task-list"></div>
                 </section>
                 
+                <!-- TIME TRACKING SECTION -->
                 <section id="time-tracking" class="content-section">
                     <h2>Time Tracking</h2>
+                    <form id="time-entry-form">
+                        <select id="time-task" required>
+                            <option value="">Select a task</option>
+                        </select>
+
+                        <input 
+                            type="number"
+                            id="duration-minutes"
+                            placeholder="Duration in minutes"
+                            min="1"
+                            required
+                        >
+
+                        <textarea 
+                            id="time-note" 
+                            placeholder="What did you work on?"
+                        ></textarea>
+
+                        <button type="submit">Record Time</button>
+                    </form>
+
                     <div id="time-entry-list"></div>
                 </section>
 
+                <!-- GOAL SECTION -->
                 <section id="goals" class="content-section">
                     <h2>My Goals</h2>
+                    <form id="goal-form">
+                        <input 
+                            type="text"
+                            id="goal-title"
+                            placeholder="Goal title"
+                            required
+                        >
+
+                        <textarea 
+                            id="goal-description" 
+                            placeholder="Description"
+                        ></textarea>
+
+                        <input 
+                            type="number"
+                            id="goal-target"
+                            placeholder="Target minutes"
+                            min="1"
+                            required
+                        >
+
+                        <select id="goal-period" required>
+                            <option value="">Select period</option>
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+
+                        <label for="goal-start">Start date</label>
+                        <input type="date" id="goal-start" required>
+
+                        <label for="goal-end">End date</label>
+                        <input type="date" id="goal-end" required>
+
+                        <button type="submit">Add Goal</button>
+                    </form>
+
                     <div id="goal-list"></div>
                 </section>
 
+                <!-- CHART SECTION -->
                 <section id="analytics" class="content-section">
                     <h2>Productivity Analytics</h2>
                     <canvas id="productivity-chart"></canvas>

@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 const Task = require('../models/Task');
+const TimeEntry = require('../models/TimeEntry');
 
 // GET all tasks
 router.get('/', async(req, res) => {
@@ -71,13 +72,21 @@ router.put('/:id', async (req, res) => {
 router.delete('/:id', async (req, res) => {
     try {
         const{id} = req.params;
-        const deletedTask = await Task.findByIdAndDelete(id);
 
-        if(!deletedTask){
-            return res.status(404).json({message: 'Task not found'});
+        // check whether the tasks exists
+        const task = await Task.findById(id);
+
+        if(!task){
+            return res.status(404).json({
+                message: 'Task not found'
+            });
         }
 
-        res.status(200).json({message: "Task deleted successfully"});
+        await TimeEntry.deleteMany({task : id});
+        
+        await Task.findByIdAndDelete(id);
+        
+        res.status(200).json({message: "Task and associated time entries deleted successfully"});
 
     } catch (error) {
         res.status(500).json({message: error.message});

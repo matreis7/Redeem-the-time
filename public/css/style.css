@@ -20,26 +20,29 @@ body{
 /* sidebar */
 .sidebar{
     width: 240px;
+    flex-shrink: 0;
     background-color: #1e293b;
     color: white;
     padding: 30px 20px
 }
 
 .sidebar h2{
-    margin-bottom: 40px
+    margin-bottom: 40px;
+    line-height: 1.3;
 }
 
 .sidebar nav{
     display: flex;
     flex-direction: column;
-    gap: 20px
+    gap: 12px
 }
 
 .sidebar a{
     color: #cbd5e1;
     text-decoration: none;
-    padding: 10px;
-    border-radius: 6px
+    padding: 12px;
+    border-radius: 6px;
+    transition: 0.2s
 }
 
 .sidebar a:hover{
@@ -47,9 +50,10 @@ body{
     color: white
 }
 
-/* main content */
+/* MAIN CONTENT */
 .main-content{
     flex: 1;
+    min-width: 0;
     padding: 35px
 }
 
@@ -69,7 +73,7 @@ header h1{
     margin-bottom: 35px
 }
 
-.cared, .content-section {
+.card, .content-section {
     background: white;
     padding: 25px;
     border-radius: 10px;
@@ -95,6 +99,130 @@ header h1{
     margin-bottom: 20px
 }
 
+/* forms */
+form{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input,
+textarea,
+select{
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+    max-width: 100%
+}
+
+textarea{
+    min-width: 40px;
+    resize: vertical
+}
+
+label{
+    font-size: 14px
+}
+
+/* buttons */
+button{
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font: inherit;
+    transition: 0.2s
+}
+
+button:hover{
+    background-color: #1d4ed8
+}
+
+/* lists */
+#task-list,
+#time-entry-list,
+#goal-list{
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+#task-list p,
+#time-entry-list p,
+#goal-list p{
+    padding: 10px;
+    background-color: #f8fafc;
+    border-radius: 6px
+}
+
+#task-list div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px;
+    background: #f8fafc;
+    border-radius: 6px;
+}
+
+#task-list span {
+    flex: 1;
+}
+
+#task-list button {
+    padding: 7px 12px;
+}
+
+#task-list button:last-child {
+    background: #dc2626;
+}
+
+#task-list button:last-child:hover {
+    background: #b91c1c;
+}
+
+#goal-list div,
+#time-entry-list div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    background: #f8fafc;
+    border-radius: 6px;
+}
+
+#goal-list span,
+#time-entry-list span {
+    flex: 1;
+}
+
+#goal-list button,
+#time-entry-list button {
+    padding: 7px 12px;
+}
+
+#goal-list button:last-child,
+#time-entry-list button:last-child {
+    background: #dc2626;
+}
+
+#goal-list button:last-child:hover,
+#time-entry-list button:last-child:hover {
+    background: #b91c1c;
+}
+
+/* chart */
+#productivity-chart{
+    width: 100%;
+    max-height: 350px
+}
+
 /* responsive layout */
 @media(max-width: 768px){
     .dashboard{
@@ -103,6 +231,15 @@ header h1{
 
     .sidebar{
         width: 100%;
+    }
+
+    .sidebar h2{
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav{
+        flex-direction: row;
+        flex-wrap: wrap;
     }
 
     .summary-cards{
