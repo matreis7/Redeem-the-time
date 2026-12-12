@@ -57,11 +57,7 @@ async function loadDashboard(){
         const goals = await goalsResponse.json();
 
         renderProductivityChart(tasks, timeEntries);
-
-        console.log('Tasks', tasks);
-        console.log('Time entries', timeEntries);
-        console.log('Goals', goals);
-
+        
         //update summary cards
         document.getElementById('completed-task').textContent 
             = tasks.filter(task => task.completed).length;
@@ -91,7 +87,7 @@ async function loadDashboard(){
             const item = document.createElement('div');
 
             const title = document.createElement('span');
-            item.textContent = 
+            title.textContent = 
                 `${task.title} - ${task.completed ? 'Completed' : 'Pending'}`;
 
                 //edit button
@@ -100,6 +96,14 @@ async function loadDashboard(){
 
                 editButton.addEventListener('click', () => {
                     editTask(task);
+                });
+
+                //complete button
+                const completeButton = document.createElement('button');
+                completeButton.textContent = task.completed ? 'Mark Pending' : 'Complete';
+
+                completeButton.addEventListener('click', () =>{
+                    toggleTaskCompletion(task);
                 });
                 
                 // delete button
@@ -112,6 +116,7 @@ async function loadDashboard(){
 
                 item.appendChild(title);
                 item.appendChild(editButton);
+                item.appendChild(completeButton);
                 item.appendChild(deleteButton);
 
                 taskList.appendChild(item);
@@ -294,6 +299,30 @@ async function loadTaskOptions(){
         });
     } catch (error) {
         console.error('Error loading tasks:', error);
+    }
+}
+
+//complete task
+async function toggleTaskCompletion(task){
+    try {
+        const response = await fetch(`/tasks/${task._id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                completed: !task.completed
+            })
+        });
+
+        if(!response.ok){
+            throw new Error('Could not update task status');
+        }
+
+        await loadDashboard();
+
+    } catch (error) {
+        console.error('Task completion error:', error);
     }
 }
 

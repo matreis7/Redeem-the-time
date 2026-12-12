@@ -186,6 +186,31 @@ button:hover{
     background: #b91c1c;
 }
 
+/* task action buttons */
+#task-list button {
+    padding: 7px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* complete button */
+#task-list button:nth-of-type(2) {
+    background-color: #16a34a;
+}
+
+#task-list button:nth-of-type(2):hover {
+    background-color: #15803d;
+}
+
+/* delete button */
+#task-list button:last-child {
+    background-color: #dc2626;
+}
+
+#task-list button:last-child:hover {
+    background-color: #b91c1c;
+}
+
 #goal-list div,
 #time-entry-list div {
     display: flex;
