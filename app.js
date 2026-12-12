@@ -14,6 +14,7 @@ app.set('views', path.join(__dirname, 'views'));  // set the views directory for
 
 app.use(express.urlencoded({extended: true})); // middleware to parse URL-encoded bodies (form submissions)
 app.use(express.json()); // middleware to parse JSON bodies (API requests)
+app.use(express.static(path.join(__dirname, 'public'))); // tells express to makes files inside 'public'
 
 // ROUSTES & DATABASE CONNECTION
 app.get('/', (req, res) => {

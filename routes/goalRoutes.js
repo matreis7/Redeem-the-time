@@ -18,6 +18,14 @@ router.get('/', async(req, res) =>{
 router.get('/:id', async(req, res) =>{
     try {
         const {id} = req.params;
+
+        //validate Goal ID
+        if(!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                message: 'Invalid Goal ID'
+            });
+        }
+
         const goal = await Goal.findById(id);
 
         if(!goal){
@@ -65,7 +73,7 @@ router.put('/:id', async (req, res) => {
         const goal = await Goal.findById(id);
 
         if(!goal){
-            return res.status(404).json({message: 'TimeEntry not found'});
+            return res.status(404).json({message: 'Goal not found'});
         }
 
         goal.title = req.body.title ?? goal.title ;
